@@ -12,8 +12,10 @@ main:
     url: /
   - title: "Servizi"
     url: /servizi/
-  - title: "Investi"
-    url: /investi/
+  - title: "Partecipa"
+    url: /partecipa/
+  - title: "Startup"
+    url: /startup/
   - title: "Blog"
     url: /blog/
   - title: "Shop"

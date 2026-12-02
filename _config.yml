@@ -93,6 +93,10 @@ collections:
   progetti:
     output: true
     permalink: /progetti/:name/
+  # startup = schede delle startup (admin > Startup, cartella _startup/), indipendenti dal blog
+  startup:
+    output: true
+    permalink: /startup/:name/
 
 # _pages/ contiene le pagine del sito (il tema non le vede se non e' elencata qui).
 include:
