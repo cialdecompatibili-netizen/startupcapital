@@ -16,6 +16,8 @@ main:
     url: /partecipa/
   - title: "Startup"
     url: /startup/
+  - title: "White paper"
+    url: /whitepaper/
   - title: "Blog"
     url: /blog/
   - title: "Shop"

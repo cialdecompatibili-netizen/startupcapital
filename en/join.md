@@ -8,7 +8,7 @@ lang: en
 locale: en
 tr: tradotto
 permalink: /en/join/
-tr_hash: 7tt5ui
+tr_hash: 1v4b1uj
 ---
 
 Startup Capital is an open community: founders publish their projects, people with skills work with them, and every contribution is recorded on a public blockchain so nobody can change it afterwards.
