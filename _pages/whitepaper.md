@@ -59,7 +59,7 @@ Il sito è gestito da un operatore indipendente, i cui dati identificativi sono 
 - **Di progetto:** le startup falliscono spesso. Nessun contributo registrato garantisce un risultato.
 
 ## Roadmap
-Senza date promesse: 1) questo documento; 2) pagina Registro con verifica nel browser; 3) prima open call; 4) revisione legale prima di ogni novità che coinvolga denaro o token.
+Senza date promesse: 1) questo documento (fatto); 2) pagina Registro con verifica nel browser (fatta); 3) prima open call; 4) revisione legale prima di ogni novità che coinvolga denaro o token.
 
 ## Versioni
-Ogni versione di questo documento riceverà un'impronta nel registro, appena la pagina Registro sarà attiva. La cronologia è nel repository pubblico del sito.
+Ogni versione di questo documento riceve un'impronta nel registro. La versione 0.1 è già registrata: nella pagina Registro (/registro/) puoi scaricare il testo esatto e verificarne l'impronta. La cronologia è nel repository pubblico del sito.

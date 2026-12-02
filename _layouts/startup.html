@@ -1,0 +1,27 @@
+---
+layout: single
+---
+{%- comment -%}
+GUIDA-SVILUPPO: scheda di una startup (collection _startup, admin > Startup). Campi del front matter scritti da admin/js/collezioni.js:
+stato (idea|prototipo|primi-utenti|in-crescita), sito (URL), ruoli (elenco di righe "Ruolo | Cosa serve"). Il testo della scheda e' il memo di progetto (vedi guida nel blog).
+NON mettere qui testi legali ne' promesse di guadagno. Il pulsante Candidati porta ai contatti.
+{%- endcomment -%}
+{% assign en = false %}{% if page.lang == "en" %}{% assign en = true %}{% endif %}
+<style>
+.st-meta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:0 0 1.2rem}
+.st-badge{font:700 .78rem var(--gc-sans,inherit);letter-spacing:.03em;text-transform:uppercase;border:1px solid var(--gc-acc);color:var(--gc-acc);border-radius:999px;padding:.25rem .7rem}
+.st-ruoli{list-style:none;padding:0;margin:0 0 1.2rem}
+.st-ruoli li{padding:.7rem .9rem;border:1px solid #d3d7e2;border-radius:8px;margin:.5rem 0}
+</style>
+<div class="st-meta">
+{% if page.stato %}<span class="st-badge">{% case page.stato %}{% when "idea" %}{% if en %}Idea{% else %}Idea{% endif %}{% when "prototipo" %}{% if en %}Prototype{% else %}Prototipo{% endif %}{% when "primi-utenti" %}{% if en %}First users{% else %}Primi utenti{% endif %}{% when "in-crescita" %}{% if en %}Growing{% else %}In crescita{% endif %}{% else %}{{ page.stato }}{% endcase %}</span>{% endif %}
+{% if page.sito and page.sito != "" %}<a href="{{ page.sito }}" rel="noopener nofollow" target="_blank">{{ page.sito | replace: "https://", "" | replace: "http://", "" }}</a>{% endif %}
+</div>
+{{ content }}
+{% if page.ruoli and page.ruoli.size > 0 %}
+<h2 id="ruoli-aperti">{% if en %}Open roles{% else %}Ruoli aperti{% endif %}</h2>
+<ul class="st-ruoli">
+{% for r in page.ruoli %}{% assign p = r | split: "|" %}<li><strong>{{ p[0] | strip }}</strong>{% if p[1] %} - {{ p[1] | strip }}{% endif %}</li>
+{% endfor %}</ul>
+<p><a class="btn btn--primary" href="{% if en %}{{ '/en/contact/' | relative_url }}{% else %}{{ '/contatti/' | relative_url }}{% endif %}">{% if en %}Apply{% else %}Candidati{% endif %}</a></p>
+{% endif %}

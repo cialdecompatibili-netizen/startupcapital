@@ -1,14 +1,14 @@
 main:
   - title: "Home"
     url: /en/
-  - title: "Services"
-    url: /en/services/
   - title: "Join"
     url: /en/join/
   - title: "Startups"
     url: /en/startups/
   - title: "White paper"
     url: /en/whitepaper/
+  - title: "Registry"
+    url: /en/registry/
   - title: "Blog"
     url: /en/blog/
   - title: "Shop"

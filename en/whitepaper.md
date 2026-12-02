@@ -8,7 +8,7 @@ toc_label: "Contents"
 ref: whitepaper
 lang: en
 locale: en
-tr: tradotto
+tr: da_aggiornare
 permalink: /en/whitepaper/
 tr_hash: jxqkfw
 ---
@@ -63,7 +63,7 @@ The site is run by an independent operator whose identification details are on t
 - **Project:** startups often fail. No recorded contribution guarantees a result.
 
 ## Roadmap
-No promised dates: 1) this document; 2) a Registry page with in-browser verification; 3) first open call; 4) legal review before anything involving money or tokens.
+No promised dates: 1) this document (done); 2) a Registry page with in-browser verification (done); 3) first open call; 4) legal review before anything involving money or tokens.
 
 ## Versions
-Each version of this document will get a fingerprint in the registry as soon as the Registry page is live. The history is in the site's public repository.
+Each version of this document gets a fingerprint in the registry. Version 0.1 is already registered: on the Registry page (/en/registry/) you can download the exact text and verify its fingerprint. The history is in the site's public repository.

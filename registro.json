@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /registro.json
+---
+{{ site.data.registro | jsonify }}

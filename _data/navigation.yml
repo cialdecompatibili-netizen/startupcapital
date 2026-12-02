@@ -10,14 +10,14 @@
 main:
   - title: "Home"
     url: /
-  - title: "Servizi"
-    url: /servizi/
   - title: "Partecipa"
     url: /partecipa/
   - title: "Startup"
     url: /startup/
   - title: "White paper"
     url: /whitepaper/
+  - title: "Registro"
+    url: /registro/
   - title: "Blog"
     url: /blog/
   - title: "Shop"

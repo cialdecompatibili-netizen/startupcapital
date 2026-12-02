@@ -1,0 +1,22 @@
+{
+  "voci": [
+    {
+      "titolo": "White paper (italiano)",
+      "versione": "0.1",
+      "data": "2026-12-02",
+      "hash": "b16234d6b81167c79aed6d7c80f91438ae6a1f1d2ffb4067b2b4c6f6e4834741",
+      "testo": "prove/whitepaper-it-v0.1.txt",
+      "ots": "prove/whitepaper-it-v0.1.txt.ots",
+      "stato": "in_attesa"
+    },
+    {
+      "titolo": "White paper (English)",
+      "versione": "0.1",
+      "data": "2026-12-02",
+      "hash": "106d0b1b4ceb8d647f36a090403224320c8e480cafaad19aa17ee48d52363266",
+      "testo": "prove/whitepaper-en-v0.1.txt",
+      "ots": "prove/whitepaper-en-v0.1.txt.ots",
+      "stato": "in_attesa"
+    }
+  ]
+}

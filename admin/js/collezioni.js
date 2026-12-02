@@ -35,6 +35,7 @@ function build(k){
       <div class="field"><label>Titolo SEO <span class="hint" style="display:inline">titolo per Google, max 60 caratteri</span></label><input type="text" id="c-${k}-seot"></div>
       <div class="field"><label>Descrizione SEO <span class="hint" style="display:inline">testo sotto il titolo su Google, max 155 caratteri</span></label><input type="text" id="c-${k}-seod"></div>
       <div class="field"><label>Domande frequenti <span class="hint" style="display:inline">una per riga, nel formato: Domanda | Risposta</span></label><textarea class="sm" id="c-${k}-faq" style="min-height:140px"></textarea></div>
+      ${k==='startup'?`<div class="grid2"><div class="field"><label>Stato del progetto</label><select id="c-${k}-stato"><option value="idea">Idea</option><option value="prototipo">Prototipo</option><option value="primi-utenti">Primi utenti</option><option value="in-crescita">In crescita</option></select></div><div class="field"><label>Sito del progetto</label><input type="text" id="c-${k}-sito" placeholder="https://"></div></div><div class="field"><label>Ruoli aperti <span class="hint" style="display:inline">uno per riga, nel formato: Ruolo | Cosa serve</span></label><textarea class="sm" id="c-${k}-ruoli" style="min-height:100px"></textarea></div>`:''}
       <div class="field"><label>Testo completo (Markdown)</label><textarea class="sm" id="c-${k}-corpo" style="min-height:260px"></textarea></div>
       <div class="btn-group"><button class="btn btn-primary" onclick="collSalva('${k}')">💾 Salva ${c.nome.toLowerCase()}</button></div>
       <div class="msg" id="c-${k}-msg"></div>
@@ -104,6 +105,7 @@ function vista(k,titolo){
 }
 window.collNuovo=function(k){
   ['title','ord','desc','seot','seod','faq','corpo'].forEach(f=>$(`c-${k}-${f}`).value=''); $(`c-${k}-home`).value='true'; ['fkw','foto','chips'].forEach(x=>{if($(`c-${k}-${x}`))$(`c-${k}-${x}`).value='';});
+  ['sito','ruoli'].forEach(x=>{if($(`c-${k}-${x}`))$(`c-${k}-${x}`).value='';}); if($(`c-${k}-stato`))$(`c-${k}-stato`).value='idea';
   st[k].path=null; vista(k,'Nuovo '+C[k].nome.toLowerCase());
 };
 window.collModifica=async function(k,path){
@@ -116,6 +118,8 @@ window.collModifica=async function(k,path){
   $(`c-${k}-desc`).value=m.description||m.excerpt||''; $(`c-${k}-corpo`).value=fm[2].trim();
   $(`c-${k}-seot`).value=m.seo_title||''; $(`c-${k}-seod`).value=m.seo_description||''; if($(`c-${k}-fkw`))$(`c-${k}-fkw`).value=m.focus_keyword||''; if($(`c-${k}-foto`))$(`c-${k}-foto`).value=m.foto||''; if($(`c-${k}-chips`)){let ch=[];try{ch=JSON.parse(m.chips||'[]');}catch(x){} $(`c-${k}-chips`).value=ch.join(', ');}
   {const fq=[],re=/^[ \t]+-[ \t]+q:[ \t]*"(.*)"[ \t]*\n[ \t]+a:[ \t]*"(.*)"[ \t]*$/gm;let z;while((z=re.exec(fm[1]))){fq.push(z[1].replace(/\\"/g,'"')+' | '+z[2].replace(/\\"/g,'"'));} $(`c-${k}-faq`).value=fq.join('\n');}
+  if($(`c-${k}-stato`))$(`c-${k}-stato`).value=m.stato||'idea'; if($(`c-${k}-sito`))$(`c-${k}-sito`).value=m.sito||'';
+  {const rl=[],mm=fm[1].match(/^ruoli:\n((?:[ \t]+-.*\n?)+)/m);if(mm){mm[1].split('\n').forEach(l=>{const x=l.match(/^[ \t]+-[ \t]+"(.*)"[ \t]*$/);if(x)rl.push(x[1].replace(/\\"/g,'"'));});} if($(`c-${k}-ruoli`))$(`c-${k}-ruoli`).value=rl.join('\n');}
   st[k].path=path; vista(k,'Modifica '+C[k].nome.toLowerCase());
 };
 window.collSalva=async function(k){
@@ -123,17 +127,18 @@ window.collSalva=async function(k){
   if(!tok())return showMsg(msg,'⚠️ Token mancante.','err');
   const titolo=$(`c-${k}-title`).value.trim(); if(!titolo)return showMsg(msg,'⚠️ Titolo obbligatorio.','err');
   const ord=$(`c-${k}-ord`).value.trim()||'99', home=$(`c-${k}-home`).value, desc=$(`c-${k}-desc`).value.trim(), corpo=$(`c-${k}-corpo`).value.trim();
+  const stato=($(`c-${k}-stato`)?$(`c-${k}-stato`).value:''), sito=($(`c-${k}-sito`)?$(`c-${k}-sito`).value.trim():''), ruoliL=($(`c-${k}-ruoli`)?$(`c-${k}-ruoli`).value:'').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>`  - "${esc(s)}"`);
   const seot=$(`c-${k}-seot`).value.trim(), seod=$(`c-${k}-seod`).value.trim(), faqT=$(`c-${k}-faq`).value, fkw=($(`c-${k}-fkw`)?$(`c-${k}-fkw`).value.trim():''), foto=($(`c-${k}-foto`)?$(`c-${k}-foto`).value.trim():''), chips=($(`c-${k}-chips`)?$(`c-${k}-chips`).value.split(',').map(s=>s.trim()).filter(Boolean):[]);
   const path=st[k].path||`${c.dir}/${slug(titolo)}.md`;
   let sha,extra=[];
   if(st[k].path){ // modifica: tengo gli altri campi del frontmatter (date, categories, ecc.)
     const r=await ghGet(path); if(r.ok){const d=await r.json(); sha=d.sha;
       const fm=dec(d.content).replace(/\r\n/g,'\n').match(/^---\n([\s\S]+?)\n---/);
-      if(fm){let inFaq=false;extra=fm[1].split('\n').filter(l=>{if(/^faq:/.test(l)){inFaq=true;return false;} if(inFaq&&/^\s/.test(l))return false; inFaq=false; return !/^(title|description|seo_title|seo_description|focus_keyword|foto|chips|ordine|importance|in_home|layout):/.test(l);});}}
+      if(fm){let inFaq=false;extra=fm[1].split('\n').filter(l=>{if(/^(faq|ruoli):/.test(l)){inFaq=true;return false;} if(inFaq&&/^\s/.test(l))return false; inFaq=false; return !/^(title|description|seo_title|seo_description|focus_keyword|foto|chips|ordine|importance|in_home|layout|stato|sito):/.test(l);});}}
   }
   if(!st[k].path&&k==='servizi')extra=['categories:','  - servizi'];
   const faqL=faqT.split('\n').map(s=>s.trim()).filter(s=>s.includes('|')).map(s=>{const i=s.indexOf('|');return `  - q: "${esc(s.slice(0,i).trim())}"\n    a: "${esc(s.slice(i+1).trim())}"`;});
-  const md=['---','layout: single',`title: "${esc(titolo)}"`,`description: "${esc(desc)}"`,...(seot?[`seo_title: "${esc(seot)}"`]:[]),...(seod?[`seo_description: "${esc(seod)}"`]:[]),...(fkw?[`focus_keyword: "${esc(fkw)}"`]:[]),...(foto?[`foto: "${esc(foto)}"`]:[]),...(chips.length?[`chips: [${chips.map(x=>`"${esc(x)}"`).join(', ')}]`]:[]),`${c.ord}: ${ord}`,`in_home: ${home}`,...(faqL.length?['faq:',...faqL]:[]),...extra,'---',corpo,''].join('\n');
+  const md=['---',`layout: ${k==='startup'?'startup':'single'}`,`title: "${esc(titolo)}"`,`description: "${esc(desc)}"`,...(seot?[`seo_title: "${esc(seot)}"`]:[]),...(seod?[`seo_description: "${esc(seod)}"`]:[]),...(fkw?[`focus_keyword: "${esc(fkw)}"`]:[]),...(foto?[`foto: "${esc(foto)}"`]:[]),...(chips.length?[`chips: [${chips.map(x=>`"${esc(x)}"`).join(', ')}]`]:[]),`${c.ord}: ${ord}`,`in_home: ${home}`,...(faqL.length?['faq:',...faqL]:[]),...(stato?[`stato: "${esc(stato)}"`]:[]),...(sito?[`sito: "${esc(sito)}"`]:[]),...(ruoliL.length?['ruoli:',...ruoliL]:[]),...extra,'---',corpo,''].join('\n');
   showMsg(msg,'⏳ Salvataggio...','');
   const res=await ghPut(path,`${c.nome}: ${titolo}`,md,sha);
   if(res.ok){showMsg(msg,`✅ ${c.nome} salvato!`,'ok');startDeployPolling();st[k].path=path;}

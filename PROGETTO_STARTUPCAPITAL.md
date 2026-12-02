@@ -1,4 +1,4 @@
-# Startup Capital - logica del sito (leggere prima di lavorare)
+﻿# Startup Capital - logica del sito (leggere prima di lavorare)
 
 Sito: startupcapital.ipermark.com (repo startupcapital, clone di mistraltemplate1). NON e' il sito crypto.
 
@@ -15,7 +15,8 @@ Community aperta per startupper, tutta la gestione su blockchain pubblica. Il bl
 - Quote reali = societa' reale (SRL), accordi fuori dal sito con professionista. La blockchain qui fa solo da registro di prova (hash), mai da titolo di proprieta'.
 - Prima di qualsiasi token trasferibile o raccolta di denaro: parere di un avvocato (diritto dei mercati finanziari/cripto).
 
-## Stato
-- FATTO: menu (Partecipa, Startup), pagine `/partecipa/` e `/en/join/`, collezione `_startup` con admin, elenco `/startup/` e `/en/startups/`.
-- DA FARE: home, chi siamo, pagina `/registro/` (verifica hash nel browser, registrazione con OpenTimestamps su Bitcoin: gratis, senza wallet), pagina "lavora con noi", campi dedicati nell'editor Startup (ruoli aperti, stato).
-- Ricavi (da valutare col legale): servizi a pagamento ai founder (pitch deck, sito, consulenza), newsletter/contenuti. Non commissioni su quote vendute.
+## Stato (02/12/2026)
+- FATTO: tema blu (personalizza_clone.py), home nuova IT+EN, Chi siamo, Partecipa/Join, Startup (admin con stato, sito, ruoli aperti + layout `_layouts/startup.html`), White paper v0.1, Registro (`/registro/`, `/en/registry/`), 3 articoli, via i segnaposto Servizi.
+- REGISTRO: `python automation/registra.py add prove/<file>.txt "Titolo" --versione X` timbra su Bitcoin (OpenTimestamps via libreria, il client `ots` non parte su Windows/Python 3.14) e aggiunge la voce a `_data/registro.json`. Dopo alcune ore: `python automation/registra.py aggiorna` per la conferma. I file in `prove/` sono testo puro e non si modificano mai (nuova versione = nuova voce).
+- DA FARE (serve Mirco): `gestore_nome` / `gestore_dati` in `_config.yml` (il white paper rimanda a Chi siamo), `email` (il modulo contatti usa gia' il worker contatti-form), prima startup vera, parere legale prima di denaro/token.
+- Ricavi (da valutare col legale): servizi a pagamento ai founder (pitch deck, sito, consulenza), contenuti. Non commissioni su quote.

@@ -1,0 +1,56 @@
+{%- comment -%}
+GUIDA-SVILUPPO: VERIFICA DI UN FILE NEL REGISTRO. Parametro: l="it" oppure l="en". Legge /registro.json (da _data/registro.json, scritto da automation/registra.py).
+Il file NON viene caricato: l'impronta SHA-256 si calcola nel browser (crypto.subtle). Non mettere qui dati personali. Non toccare i campi hash/testo/ots/stato del JSON.
+{%- endcomment -%}
+<style>
+.rg{max-width:860px}
+.rg-drop{display:block;border:2px dashed var(--gc-acc);border-radius:12px;padding:2rem 1.25rem;text-align:center;cursor:pointer}
+.rg-drop.on{border-style:solid}
+.rg-drop input{display:none}
+.rg-out{margin:1.2rem 0;padding:1rem 1.2rem;border-radius:10px;border:1px solid #d3d7e2;word-break:break-all}
+.rg-ok{border-color:#1a7f4b;background:#eefaf3}.rg-no{border-color:#b45309;background:#fff7ed}
+.rg-out p{margin:.35rem 0}.rg code{font-size:.8rem}
+.rg-wrap{overflow-x:auto}.rg table{width:100%;border-collapse:collapse;font-size:.9rem}
+.rg th,.rg td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid #e3e6ee;vertical-align:top}
+.rg-in{width:100%;max-width:640px;margin:.4rem 0;font-family:monospace}
+@media (prefers-color-scheme:dark){.rg-ok{background:#0f2a1c}.rg-no{background:#2b1d0c}.rg-out{border-color:#3a3f4d}}
+</style>
+<div class="rg" id="rg">
+<label class="rg-drop" id="rg-drop" for="rg-file"><strong id="rg-t1"></strong><br><span id="rg-t2"></span><input type="file" id="rg-file"></label>
+<p><span id="rg-t3"></span><br><input type="text" class="rg-in" id="rg-h" placeholder="SHA-256" autocomplete="off"> <button type="button" class="btn btn--primary" id="rg-go"></button></p>
+<div class="rg-out" id="rg-out" hidden aria-live="polite"></div>
+<div class="rg-wrap" id="rg-list"></div>
+</div>
+<script>
+(function(){
+var en={% if include.l == "en" %}true{% else %}false{% endif %};
+var T=en?{t1:"Drop a file here or click to choose",t2:"The file never leaves your computer: only its fingerprint is calculated.",t3:"Or paste a SHA-256 fingerprint:",go:"Check",calc:"Fingerprint (SHA-256):",found:"Registered",nf:"Not found in the registry. The file may differ from the registered one (even by one character) or it was never registered.",date:"date",status:"Status",dl:"Download the stamped text",proof:"Proof file (.ots)",how:"To check the Bitcoin proof yourself, upload the text and the .ots file at opentimestamps.org.",none:"No entries yet.",err:"Could not load the registry.",bad:"Not a valid SHA-256 fingerprint (64 hex characters).",listt:"Registered fingerprints",c1:"Document",c2:"Date",c3:"Status",c4:"Fingerprint",pend:"Waiting for Bitcoin confirmation (usually a few hours)",conf:"Confirmed on Bitcoin",nosub:"This browser cannot calculate the fingerprint (it needs HTTPS)."}
+:{t1:"Trascina qui un file o clicca per sceglierlo",t2:"Il file non lascia il tuo computer: si calcola solo la sua impronta.",t3:"Oppure incolla un'impronta SHA-256:",go:"Verifica",calc:"Impronta (SHA-256):",found:"Registrato",nf:"Non trovato nel registro. Il file può essere diverso da quello registrato (anche di un solo carattere) oppure non è mai stato registrato.",date:"data",status:"Stato",dl:"Scarica il testo timbrato",proof:"File di prova (.ots)",how:"Per controllare tu la prova su Bitcoin, carica il testo e il file .ots su opentimestamps.org.",none:"Nessuna voce ancora.",err:"Impossibile caricare il registro.",bad:"Non è un'impronta SHA-256 valida (64 caratteri esadecimali).",listt:"Impronte registrate",c1:"Documento",c2:"Data",c3:"Stato",c4:"Impronta",pend:"In attesa di conferma su Bitcoin (di solito alcune ore)",conf:"Confermato su Bitcoin",nosub:"Questo browser non può calcolare l'impronta (serve HTTPS)."};
+var base="{{ '/' | relative_url }}",REG=[];
+function $(i){return document.getElementById(i);}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+$("rg-t1").textContent=T.t1;$("rg-t2").textContent=T.t2;$("rg-t3").textContent=T.t3;$("rg-go").textContent=T.go;
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2);}).join("");}
+function verdict(h){var o=$("rg-out"),v=null;o.hidden=false;o.textContent="";REG.forEach(function(x){if(x.hash===h)v=x;});
+ o.className="rg-out "+(v?"rg-ok":"rg-no");o.appendChild(el("p",null,T.calc));var p=el("p");p.appendChild(el("code",null,h));o.appendChild(p);
+ if(!v){o.appendChild(el("p",null,T.nf));return;}
+ o.appendChild(el("p",null,T.found+": "+v.titolo+" ("+T.date+" "+v.data+")"));
+ o.appendChild(el("p",null,T.status+": "+(v.stato==="confermato"?T.conf:T.pend)));
+ var l=el("p");[["testo",T.dl],["ots",T.proof]].forEach(function(k){if(v[k[0]]){var a=el("a",null,k[1]);a.href=base+v[k[0]];a.style.marginRight="1rem";l.appendChild(a);}});
+ o.appendChild(l);o.appendChild(el("p",null,T.how));}
+function lista(){var w=$("rg-list");w.textContent="";w.appendChild(el("h2",null,T.listt));
+ if(!REG.length){w.appendChild(el("p",null,T.none));return;}
+ var t=el("table"),h=el("tr");[T.c1,T.c2,T.c3,T.c4].forEach(function(x){h.appendChild(el("th",null,x));});t.appendChild(h);
+ REG.forEach(function(v){var r=el("tr");r.appendChild(el("td",null,v.titolo));r.appendChild(el("td",null,v.data));
+  r.appendChild(el("td",null,v.stato==="confermato"?T.conf:T.pend));var c=el("td");c.appendChild(el("code",null,v.hash));r.appendChild(c);t.appendChild(r);});
+ w.appendChild(t);}
+function file(f){if(!f)return;if(!(window.crypto&&crypto.subtle)){alert(T.nosub);return;}
+ var r=new FileReader();r.onload=function(){crypto.subtle.digest("SHA-256",r.result).then(function(b){verdict(hex(b));});};r.readAsArrayBuffer(f);}
+$("rg-file").addEventListener("change",function(e){file(e.target.files[0]);});
+var d=$("rg-drop");["dragenter","dragover"].forEach(function(n){d.addEventListener(n,function(e){e.preventDefault();d.classList.add("on");});});
+["dragleave","drop"].forEach(function(n){d.addEventListener(n,function(e){e.preventDefault();d.classList.remove("on");});});
+d.addEventListener("drop",function(e){file(e.dataTransfer.files[0]);});
+$("rg-go").addEventListener("click",function(){var h=$("rg-h").value.trim().toLowerCase();if(!/^[0-9a-f]{64}$/.test(h)){alert(T.bad);return;}verdict(h);});
+fetch(base+"registro.json").then(function(r){return r.json();}).then(function(j){REG=(j&&j.voci)||[];lista();}).catch(function(){$("rg-list").textContent=T.err;});
+})();
+</script>
