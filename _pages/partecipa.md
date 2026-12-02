@@ -22,3 +22,5 @@ Startup Capital è una community aperta: i founder pubblicano i loro progetti, c
 - Eventuali accordi economici tra founder e collaboratori si fanno fuori dal sito, con contratti e società reali, davanti a un professionista.
 
 [Vedi le startup]({{ '/startup/' | relative_url }}){: .btn .btn--primary}
+
+**Non hai soldi ma hai tempo e voglia?** [Adotta un progetto]({{ '/adotta/' | relative_url }}) presentando un piano d'azione.

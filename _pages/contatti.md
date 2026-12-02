@@ -150,6 +150,10 @@ permalink: /contatti/
 (function(){var q=new URLSearchParams(location.search).get('interesse'),m=document.getElementById('cf-msg');
 if(q&&m&&!m.value)m.value="Mi interessa una quota di: "+q+" (solo interesse, senza impegno).";})();
 </script>
+<script>
+(function(){var m=document.getElementById('cf-msg');
+if(new URLSearchParams(location.search).get('adozione')&&m&&!m.value)m.value="Piano d\u0027azione per adottare un progetto\n\nProgetto scelto:\n1. Obiettivo a 90 giorni:\n2. Primi tre passi (con data):\n3. Cosa consegno e come lo verificate:\n4. Tempo a settimana:\n5. Competenze e risorse (che ho / che mi mancano):\n6. Perch\u00e9 io:";})();
+</script>
 {%- else -%}
 <p class="cf-nota">I contatti saranno pubblicati a breve.</p>
 {%- endif -%}

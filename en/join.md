@@ -6,7 +6,7 @@ author_profile: false
 ref: partecipa
 lang: en
 locale: en
-tr: tradotto
+tr: da_aggiornare
 permalink: /en/join/
 tr_hash: 1v4b1uj
 ---
@@ -25,3 +25,5 @@ Startup Capital is an open community: founders publish their projects, people wi
 - Any financial agreement between founders and contributors happens outside the site, with real contracts and companies, with a professional.
 
 [See the startups]({{ '/en/startups/' | relative_url }}){: .btn .btn--primary}
+
+**No money but time and drive?** [Adopt a project]({{ '/en/adopt/' | relative_url }}) by presenting an action plan.

@@ -154,6 +154,10 @@ permalink: /en/contact/
 (function(){var q=new URLSearchParams(location.search).get('interesse'),m=document.getElementById('cf-msg');
 if(q&&m&&!m.value)m.value="I am interested in a share of: "+q+" (interest only, no commitment).";})();
 </script>
+<script>
+(function(){var m=document.getElementById('cf-msg');
+if(new URLSearchParams(location.search).get('adozione')&&m&&!m.value)m.value="Action plan to adopt a project\n\nChosen project:\n1. 90-day goal:\n2. First three steps (with dates):\n3. What I deliver and how you can check it:\n4. Hours per week:\n5. Skills and resources (I have / I lack):\n6. Why me:";})();
+</script>
 {%- else -%}
 <p class="cf-nota">Contact details will be published soon.</p>
 {%- endif -%}
