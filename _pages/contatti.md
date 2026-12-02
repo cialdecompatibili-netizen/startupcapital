@@ -146,6 +146,10 @@ permalink: /contatti/
   });
 })();
 </script>
+<script>
+(function(){var q=new URLSearchParams(location.search).get('interesse'),m=document.getElementById('cf-msg');
+if(q&&m&&!m.value)m.value="Mi interessa una quota di: "+q+" (solo interesse, senza impegno).";})();
+</script>
 {%- else -%}
 <p class="cf-nota">I contatti saranno pubblicati a breve.</p>
 {%- endif -%}

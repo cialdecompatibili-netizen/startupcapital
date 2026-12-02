@@ -4,7 +4,7 @@ title: "Contact"
 ref: contatti
 lang: en
 locale: en
-tr: tradotto
+tr: da_aggiornare
 tr_hash: e563ea
 permalink: /en/contact/
 ---
@@ -149,6 +149,10 @@ permalink: /en/contact/
     });
   });
 })();
+</script>
+<script>
+(function(){var q=new URLSearchParams(location.search).get('interesse'),m=document.getElementById('cf-msg');
+if(q&&m&&!m.value)m.value="I am interested in a share of: "+q+" (interest only, no commitment).";})();
 </script>
 {%- else -%}
 <p class="cf-nota">Contact details will be published soon.</p>
