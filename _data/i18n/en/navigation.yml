@@ -5,6 +5,8 @@ main:
     url: /en/join/
   - title: "Startups"
     url: /en/startups/
+  - title: "Demo"
+    url: /en/demo/
   - title: "White paper"
     url: /en/whitepaper/
   - title: "Registry"

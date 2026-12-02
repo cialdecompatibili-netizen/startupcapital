@@ -1,0 +1,53 @@
+{%- comment -%}
+GUIDA-SVILUPPO: SIMULAZIONE del mercato di quote. Parametro l="it"|"en". Gira SOLO nel browser (localStorage 'scdemo'), nessun server, nessun wallet, nessun denaro.
+Crediti e quote sono finti. Il registro e' una catena di hash SHA-256 calcolata nel browser (stesso principio del registro vero). NON collegare pagamenti o wallet qui:
+prima serve un assetto legale. Il contratto per testnet e' in contracts/StartupCapitalDemo.sol.
+{%- endcomment -%}
+<style>
+.dm{max-width:980px}.dm-ban{border:1px solid #b45309;background:#fff7ed;border-radius:10px;padding:.8rem 1rem;margin:0 0 1.2rem}
+.dm-top{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:0 0 1rem}.dm-top b{font-size:1.2rem}
+.dm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.dm-c{border:1px solid #d3d7e2;border-radius:12px;padding:1rem}.dm-c h3{margin:.1rem 0 .3rem}.dm-c p{margin:.3rem 0;font-size:.92rem}
+.dm-r{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}.dm-r button{cursor:pointer}
+.dm-led{font:.78rem monospace;word-break:break-all;margin:.2rem 0}.dm-wrap{max-height:260px;overflow:auto;border:1px solid #e3e6ee;border-radius:8px;padding:.5rem .7rem}
+@media (prefers-color-scheme:dark){.dm-ban{background:#2b1d0c}.dm-c{border-color:#3a3f4d}}
+</style>
+<div class="dm" id="dm"><div class="dm-ban" id="dm-ban"></div><div class="dm-top"><span id="dm-cr"></span><button type="button" class="btn btn--primary" id="dm-chk"></button><button type="button" class="btn" id="dm-rs"></button></div>
+<div class="dm-grid" id="dm-g"></div><h2 id="dm-lt"></h2><div class="dm-wrap" id="dm-l"></div><p id="dm-v"></p></div>
+<script>
+(function(){
+var en={% if include.l == "en" %}true{% else %}false{% endif %};
+var T=en?{ban:"SIMULATION: credits and shares here are fake, worth nothing and cannot be exchanged for money. No real company, no real shares, no payments. It is a test to see how the idea would work.",cr:"Demo credits: ",chk:"Check the chain",rs:"Restart",buy:"Buy 1 share",sell:"Sell 1 share",work:"Do a task (+1 share)",price:"Price: ",own:"You hold: ",role:"Open role: ",lt:"Registry of your operations (hash chain)",ok:"Chain valid: every record points to the previous one.",bad:"Chain broken.",no:"Not enough credits.",nos:"You hold no shares.",max:"Task limit reached for this startup (5).",genesis:"genesis",s:["Orto Urbano","Open-source app to share vegetable gardens in the city","community manager"],t:["Bike Fix","Marketplace for repairing bikes near you","frontend developer"],u:["Casa Chiara","Simple documents for renting a home","UX writer"],v:["Fiume Pulito","Map of river clean-up days","data designer"],a:{buy:"buy",sell:"sell",work:"work"}}
+:{ban:"SIMULAZIONE: crediti e quote qui sono finti, non valgono niente e non si cambiano in denaro. Nessuna società vera, nessuna quota vera, nessun pagamento. È una prova per capire come funzionerebbe l'idea.",cr:"Crediti demo: ",chk:"Verifica la catena",rs:"Ricomincia",buy:"Compra 1 quota",sell:"Vendi 1 quota",work:"Fai un task (+1 quota)",price:"Prezzo: ",own:"Ne hai: ",role:"Ruolo aperto: ",lt:"Registro delle tue operazioni (catena di hash)",ok:"Catena valida: ogni record punta al precedente.",bad:"Catena interrotta.",no:"Crediti insufficienti.",nos:"Non hai quote.",max:"Limite di task raggiunto per questa startup (5).",genesis:"genesi",s:["Orto Urbano","App open source per condividere gli orti in città","community manager"],t:["Bike Fix","Marketplace per riparare la bici vicino a te","sviluppatore frontend"],u:["Casa Chiara","Documenti semplici per affittare casa","UX writer"],v:["Fiume Pulito","Mappa delle giornate di pulizia dei fiumi","data designer"],a:{buy:"compra",sell:"vendi",work:"lavoro"}};
+var SU=[T.s,T.t,T.u,T.v].map(function(x,i){return{id:i,n:x[0],d:x[1],r:x[2],b:10+i*5,k:2};});
+var K="scdemo",S;
+function fresh(){return{cr:1000,q:[0,0,0,0],w:[0,0,0,0],v:[0,0,0,0],led:[]};}
+function load(){try{S=JSON.parse(localStorage.getItem(K));}catch(e){S=null;}if(!S||!S.led)S=fresh();}
+function save(){try{localStorage.setItem(K,JSON.stringify(S));}catch(e){}}
+function $(i){return document.getElementById(i);}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function pr(i){return SU[i].b+SU[i].k*S.v[i];}
+function hx(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2);}).join("");}
+function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(hx);}
+function rec(a,i,p){var prev=S.led.length?S.led[S.led.length-1].h:"0",d=new Date().toISOString(),body=prev+"|"+d+"|"+a+"|"+i+"|"+p;
+ return sha(body).then(function(h){S.led.push({d:d,a:a,i:i,p:p,prev:prev,h:h});save();draw();});}
+function op(a,i){var p=pr(i);
+ if(a==="buy"){if(S.cr<p){alert(T.no);return;}S.cr-=p;S.q[i]++;S.v[i]++;}
+ else if(a==="sell"){if(S.q[i]<1){alert(T.nos);return;}S.v[i]--;p=pr(i);S.q[i]--;S.cr+=p;}
+ else{if(S.w[i]>=5){alert(T.max);return;}S.w[i]++;S.q[i]++;S.v[i]++;p=0;}
+ rec(T.a[a],SU[i].n,p);}
+function draw(){$("dm-cr").textContent="";var b=el("b",null,T.cr+S.cr);$("dm-cr").appendChild(b);
+ var g=$("dm-g");g.textContent="";SU.forEach(function(s,i){var c=el("div","dm-c");c.appendChild(el("h3",null,s.n));c.appendChild(el("p",null,s.d));
+  c.appendChild(el("p",null,T.role+s.r));c.appendChild(el("p",null,T.price+pr(i)+"  |  "+T.own+S.q[i]));var r=el("div","dm-r");
+  [["buy",T.buy],["sell",T.sell],["work",T.work]].forEach(function(x){var bt=el("button","btn",x[1]);bt.type="button";bt.onclick=function(){op(x[0],i);};r.appendChild(bt);});
+  c.appendChild(r);g.appendChild(c);});
+ var l=$("dm-l");l.textContent="";S.led.slice().reverse().forEach(function(e){l.appendChild(el("div","dm-led",e.d.slice(0,19).replace("T"," ")+"  "+e.a+"  "+e.i+"  "+e.p+"  #"+e.h.slice(0,12)+" <- "+(e.prev==="0"?T.genesis:e.prev.slice(0,12))));});}
+function verify(){var prev="0",chain=Promise.resolve(true);S.led.forEach(function(e){chain=chain.then(function(ok){if(!ok)return false;
+ var pv=prev;prev=e.h;return sha(pv+"|"+e.d+"|"+e.a+"|"+e.i+"|"+e.p).then(function(h){return h===e.h&&e.prev===pv;});});});
+ chain.then(function(ok){$("dm-v").textContent=ok?T.ok:T.bad;});}
+$("dm-ban").textContent=T.ban;$("dm-chk").textContent=T.chk;$("dm-rs").textContent=T.rs;$("dm-lt").textContent=T.lt;
+$("dm-chk").onclick=verify;$("dm-rs").onclick=function(){S=fresh();save();$("dm-v").textContent="";draw();};
+if(!(window.crypto&&crypto.subtle)){$("dm-ban").textContent="HTTPS required.";return;}
+load();draw();
+})();
+</script>
