@@ -8,8 +8,6 @@
 # - Per lingua: _data/i18n/<lingua>/navigation.yml sostituisce questo file (creato dall'admin).
 # =====================================================================================
 main:
-  - title: "Home"
-    url: /
   - title: "Partecipa"
     url: /partecipa/
   - title: "Startup"
@@ -22,8 +20,6 @@ main:
     url: /registro/
   - title: "Blog"
     url: /blog/
-  - title: "Shop"
-    url: /negozio/
   - title: "Chi siamo"
     url: /chi-siamo/
   - title: "Contatti"
